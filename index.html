@@ -145,25 +145,31 @@
   .mp-page { --m: #2E8B57; --ml: color-mix(in srgb, var(--m) 14%, #fff); width: 794px; height: 1123px; color: #173D2A; padding: 38px 42px; overflow: hidden; display: flex; flex-direction: column; transform-origin: top left; font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
     background-color: #fff; background-image: linear-gradient(#DCE3F2 1px, transparent 1px), linear-gradient(90deg, #DCE3F2 1px, transparent 1px); background-size: 19px 19px; }
   .mp-page [contenteditable]:focus { outline: 2px dashed #CD9A0D; outline-offset: 1px; }
-  .mp-banner { background: var(--m); color: #fff; text-align: center; border-radius: 10px; padding: 10px 12px; font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+  .mp-in { display: flex; flex-direction: column; }
+  .mp-banner { background: var(--m); color: #fff; text-align: center; border-radius: 10px; padding: 8px 12px; font-size: 20px; font-weight: 800; letter-spacing: 1px; }
   .mp-badges { text-align: center; margin: 8px 0 4px; }
   .mp-badge { display: inline-block; background: #CD9A0D; color: #fff; font-weight: 800; border-radius: 999px; padding: 3px 16px; font-size: 13px; margin: 0 4px; }
   .mp-badge.d { background: #E8B93A; color: #3a2d00; }
-  .mp-page h1 { text-align: center; font-family: inherit; font-size: 31px; color: var(--m); margin: 6px 0 4px; border-bottom: 3px solid var(--m); padding-bottom: 8px; }
-  .mp-g2, .mp-g4 { display: grid; gap: 10px; margin-top: 14px; }
+  .mp-page h1 { text-align: center; font-family: inherit; font-size: 28px; color: var(--m); margin: 6px 0 4px; border-bottom: 3px solid var(--m); padding-bottom: 8px; line-height: 1.2; }
+  .mp-g2, .mp-g4 { display: grid; gap: 8px; margin-top: 9px; }
   .mp-g2 { grid-template-columns: 1fr 1fr; } .mp-g4 { grid-template-columns: repeat(4, 1fr); }
   .mp-box { background: #fff; border: 2px solid #CD9A0D; border-radius: 10px; overflow: hidden; }
-  .mp-box h3 { margin: 0; background: #E8B93A; color: #3a2d00; font-size: 13.5px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .5px; }
+  .mp-box h3 { margin: 0; background: #E8B93A; color: #3a2d00; font-size: 12.5px; padding: 4px 8px; display: flex; align-items: center; gap: 6px; text-transform: uppercase; letter-spacing: .5px; font-family: inherit; }
   .mp-box h3 svg { width: 20px; height: 20px; flex: none; }
-  .mp-box .b { padding: 9px 11px; font-size: 14.5px; line-height: 1.45; }
+  .mp-box .b { padding: 7px 9px; font-size: 12.5px; line-height: 1.4; }
+  .mp-box.small .b { font-size: 11.5px; }
   .mp-box.red { border-color: #D9553F; } .mp-box.red h3 { background: #D9553F; color: #fff; }
   .mp-box.green { border-color: var(--m); } .mp-box.green h3 { background: var(--m); color: #fff; }
   .mp-box ul { margin: 0; padding-left: 16px; } .mp-box li { margin-bottom: 2px; }
-  .mp-flow { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr; align-items: stretch; margin-top: 14px; }
+  .mp-tl { background: #fff; border: 2px solid var(--m); border-radius: 10px; padding: 4px 6px 0; margin-top: 9px; }
+  .mp-tl h3 { margin: 4px 4px 0; font-size: 12.5px; text-transform: uppercase; color: var(--m); letter-spacing: .5px; font-family: inherit; }
+  .mp-tl svg { width: 100%; height: auto; display: block; }
+  .mp-tnote { font-size: 10px; color: #6b7d7c; text-align: right; padding: 0 8px 4px; }
+  .mp-flow { display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr; align-items: stretch; margin-top: 9px; }
   .mp-arrow { display: flex; align-items: center; justify-content: center; font-size: 26px; color: #CD9A0D; font-weight: 800; }
-  .mp-ex { background: var(--ml); border-radius: 6px; padding: 4px 8px; margin: 4px 0; font-weight: 700; }
-  .mp-chain { background: var(--ml); border: 2px solid var(--m); border-radius: 10px; text-align: center; padding: 11px; font-size: 17px; font-weight: 800; margin-top: 14px; }
-  .mp-key { display: inline-block; border: 2px solid #CD9A0D; background: #FFF3D0; border-radius: 8px; padding: 8px 16px; font-size: 20px; font-weight: 800; }
+  .mp-ex { background: var(--ml); border-radius: 6px; padding: 3px 7px; margin: 3px 0; font-weight: 700; }
+  .mp-chain { background: var(--ml); border: 2px solid var(--m); border-radius: 10px; text-align: center; padding: 8px; font-size: 15px; font-weight: 800; margin-top: 9px; }
+  .mp-key { display: inline-block; border: 2px solid #CD9A0D; background: #FFF3D0; border-radius: 8px; padding: 6px 14px; font-size: 17px; font-weight: 800; }
   .mp-foot { margin-top: auto; text-align: center; font-size: 11px; color: #6b7d7c; border-top: 1px solid #CD9A0D; padding-top: 6px; }
   /* anteprima slide: stesso look del file di esempio (misure in cqw, si adatta alla larghezza) */
   .sls { display: grid; gap: 14px; margin: 12px 0; }
@@ -450,9 +456,11 @@
       var c = h('div', { class: 'card' },
         h('span', { class: 'badge', style: 'background:' + colore(a.materia) }, a.materia + ' · Mappa ' + pad(a.numero)),
         h('h1', {}, a.titolo),
-        h('p', {}, { pausa: 'Sei in pausa di studio.', card: 'Le card di ripasso ti aspettano.',
+        h('p', {}, a.stato === 'sbloccato' && a.sblocco ? 'Mappa e slide sono pronte. Quando le hai scaricate, chiudi l\'argomento per iniziarne uno nuovo.'
+          : { pausa: 'Sei in pausa di studio.', card: 'Le card di ripasso ti aspettano.',
           sbloccato: 'Hai finito tutte le card!' }[a.stato] || 'Hai un argomento in corso.'),
-        h('button', { class: 'btn', onclick: continuaArgomento }, 'Continua'));
+        h('button', { class: 'btn', onclick: continuaArgomento }, a.stato === 'sbloccato' && a.sblocco ? 'Apri mappa e slide' : 'Continua'),
+        a.stato === 'sbloccato' && a.sblocco ? bottoneChiudi() : null);
       mostra(h('div', {}, h('p', {}, 'Ciao! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
       return;
     }
@@ -492,6 +500,24 @@
         h('label', { class: 'tbtn' }, 'File / PDF', inFile)),
       micMsg, lista, msg, crea, pieDiPagina), opz);
     disegnaAllegati(lista);
+  }
+
+  // chiude l'argomento (stato "completato" nel registro) e torna alla home pulita; se non riesce lo dice
+  function bottoneChiudi() {
+    var msg = h('p', { class: 'err hidden' });
+    var b = h('button', { class: 'btn no', onclick: function () {
+      if (!window.confirm('Hai scaricato mappa e slide? Poi potrai iniziare un nuovo argomento.')) return;
+      b.disabled = true; mostraMsg(msg, '');
+      chiama({ task: 'chiudi_argomento' }).then(function (j) {
+        if (j.ok) { stato.aperto = null; bozza = nuovaBozza(); mostraHome(); return; }
+        b.disabled = false; mostraMsg(msg, 'Non sono riuscito a chiudere l\'argomento. Riprova.');
+      }).catch(function (e) {
+        b.disabled = false;
+        if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+        mostraMsg(msg, 'Non riesco a collegarmi. Riprova.');
+      });
+    } }, 'Ho finito: nuovo argomento');
+    return h('div', {}, b, msg);
   }
 
   function continuaArgomento() {
@@ -936,9 +962,49 @@
     orologio: '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8" fill="#fff" stroke="#3a2d00" stroke-width="2"/><path d="M12 8v5l3 2" fill="none" stroke="#3a2d00" stroke-width="2" stroke-linecap="round"/><rect x="10" y="2" width="4" height="3" fill="#3a2d00"/></svg>'
   };
 
+  // **parola** diventa grassetto (le parole chiave come nei fogli di esempio); nessun HTML dal testo
+  function ricco(t) {
+    var out = [];
+    String(t == null ? '' : t).split('**').forEach(function (p, i) { if (p) out.push(i % 2 ? h('b', {}, p) : p); });
+    return out;
+  }
+  // schema a punti lungo una linea (linea del tempo, tappe, sequenza) come nei fogli di esempio
+  function schemaMappa(m) {
+    var pt = (m.punti || []).slice(0, 6);
+    if (pt.length < 2) return null; // mappe vecchie, create prima dello schema
+    var NS = 'http://www.w3.org/2000/svg';
+    function e(tag, at, testo) {
+      var x = document.createElementNS(NS, tag);
+      Object.keys(at).forEach(function (k) { x.setAttribute(k, at[k]); });
+      if (testo != null) x.textContent = testo;
+      return x;
+    }
+    var svg = e('svg', { viewBox: '0 0 700 130' });
+    svg.appendChild(e('line', { x1: '30', y1: '65', x2: '670', y2: '65', 'stroke-width': '4', 'stroke-linecap': 'round', style: 'stroke:var(--m)' }));
+    var g = e('g', { 'font-family': 'Trebuchet MS, sans-serif', 'text-anchor': 'middle' });
+    pt.forEach(function (q, i) {
+      var x = String(Math.round(60 + i * (580 / (pt.length - 1))));
+      g.appendChild(e('circle', { cx: x, cy: '65', r: '8', fill: i === pt.length - 1 ? '#D9553F' : '#CD9A0D', stroke: '#fff', 'stroke-width': '2' }));
+      g.appendChild(e('text', { x: x, y: '40', 'font-size': '13', 'font-weight': '800', style: 'fill:color-mix(in srgb, var(--m) 35%, #000)' }, q.sopra));
+      g.appendChild(e('text', { x: x, y: '97', 'font-size': '12', 'font-weight': '800', style: i === pt.length - 1 ? 'fill:#D9553F' : 'fill:var(--m)' }, q.sotto));
+    });
+    svg.appendChild(g);
+    return h('div', { class: 'mp-tl' }, h('h3', {}, m.schema_titolo || ''), svg,
+      m.schema_nota ? ed('div', m.schema_nota, 100, { class: 'mp-tnote' }) : null);
+  }
+  // se il testo supera la pagina A4, rimpicciolisce tutto il contenuto quanto basta (niente più testo tagliato)
+  var ALTEZZA_UTILE = 1040;
+  function adattaMappa(pagina) {
+    var inn = pagina.firstChild;
+    inn.style.zoom = ''; inn.style.height = 'auto';
+    var serve = inn.offsetHeight, k = 1;
+    if (serve > ALTEZZA_UTILE) { k = ALTEZZA_UTILE / serve * 0.99; inn.style.zoom = String(k); }
+    inn.style.height = Math.floor(ALTEZZA_UTILE / k) + 'px';
+  }
+
   // testo modificabile con limite di lunghezza (la cornice non si sposta)
   function ed(tag, testo, max, attrs) {
-    var el = h(tag, attrs || {}, testo);
+    var el = h(tag, attrs || {}, ricco(testo));
     el.setAttribute('contenteditable', 'plaintext-only');
     el.setAttribute('spellcheck', 'false');
     var tetto = Math.round(max * 1.3);
@@ -963,6 +1029,7 @@
   function mappaDom(m, materia, numero) {
     var p = h('div', { class: 'mp-page', style: '--m:color-mix(in srgb, ' + colore(materia) + ' 82%, #000)' });
     var M = materia.toUpperCase();
+    var pagina = p; p = h('div', { class: 'mp-in' });
     p.appendChild(h('div', { class: 'mp-banner' }, 'LA MAPPA DI ' + M));
     p.appendChild(h('div', { class: 'mp-badges' }, h('span', { class: 'mp-badge' }, 'MAPPA ' + pad(numero)),
       ed('span', M + ' · ' + m.tema.toUpperCase(), 50, { class: 'mp-badge d' })));
@@ -970,17 +1037,20 @@
     p.appendChild(h('div', { class: 'mp-g2' },
       riquadro('Concetto chiave', IC.lente, ed('div', m.concetto_chiave, 230)),
       riquadro('Idea centrale', IC.lampada, ed('div', m.idea_centrale, 230))));
+    var sch = schemaMappa(m);
+    if (sch) p.appendChild(sch);
     var g4 = h('div', { class: 'mp-g4' });
     m.elementi.forEach(function (e, i) {
-      g4.appendChild(riquadro(e.titolo, ICONE_MAPPA[i % 4], ed('div', e.testo, 100)));
+      g4.appendChild(riquadro(e.titolo, ICONE_MAPPA[i % 4], ed('div', e.testo, 100), 'small'));
     });
     p.appendChild(g4);
+    var fl = (m.flusso && m.flusso.length === 3) ? m.flusso : ['Causa', 'Effetto', 'Conseguenza'];
     var ex = h('div', {});
     m.effetto.forEach(function (x) { ex.appendChild(ed('div', x, 40, { class: 'mp-ex' })); });
     p.appendChild(h('div', { class: 'mp-flow' },
-      riquadro('Causa', '', elenco(m.causa, 70), 'green'), h('div', { class: 'mp-arrow' }, '➜'),
-      riquadro('Effetto', '', ex, 'green'), h('div', { class: 'mp-arrow' }, '➜'),
-      riquadro('Conseguenza', '', elenco(m.conseguenza, 70), 'green')));
+      riquadro(fl[0], '', elenco(m.causa, 70), 'green'), h('div', { class: 'mp-arrow' }, '➜'),
+      riquadro(fl[1], '', ex, 'green'), h('div', { class: 'mp-arrow' }, '➜'),
+      riquadro(fl[2], '', elenco(m.conseguenza, 70), 'green')));
     p.appendChild(ed('div', m.formula, 90, { class: 'mp-chain' }));
     p.appendChild(h('div', { class: 'mp-g2' },
       riquadro('Occhio alla trappola', IC.trappola, ed('div', m.trappola, 220), 'red'),
@@ -990,7 +1060,8 @@
       riquadro('Parola chiave', IC.chiave, h('div', { style: 'text-align:center;padding:10px 6px' }, ed('span', m.parola_chiave, 24, { class: 'mp-key' }))),
       riquadro('Ricorda al volo', IC.orologio, elenco(m.ricorda, 55))));
     p.appendChild(h('div', { class: 'mp-foot' }, materia + ' · ' + m.tema + ' · Mappa ' + pad(numero)));
-    return p;
+    pagina.appendChild(p);
+    return pagina;
   }
 
   function mostraMappa() {
@@ -1016,6 +1087,7 @@
       h('p', { class: 'small' }, 'Tocca un testo per modificarlo. Pizzica per ingrandire. La cornice resta ferma.'),
       wrap, pdf),
       { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: mostraSbloccato, home: mostraHome });
+    adattaMappa(pagina); // serve la pagina già nel documento per misurarla
   }
 
   /* ---- slide ---- */
@@ -1117,12 +1189,7 @@
         crea, msg), opz);
       return;
     }
-    var fine = h('button', { class: 'btn no', onclick: function () {
-      if (!window.confirm('Hai scaricato mappa e slide? Poi potrai iniziare un nuovo argomento.')) return;
-      chiama({ task: 'chiudi_argomento' }).then(function (j) {
-        if (j.ok) { stato.aperto = null; bozza = nuovaBozza(); mostraHome(); }
-      }).catch(function (e) { if (e && e.codice === 'auth') gestisciErrore(e, false); });
-    } }, 'Ho finito: nuovo argomento');
+    var fine = bottoneChiudi();
     mostra(h('div', {}, h('h1', {}, 'Mappa e slide ', hl('pronte')),
       h('div', { class: 'card' }, h('b', {}, 'Mappa concettuale (A4)'), h('p', { class: 'small' }, 'Si può modificare e salvare in PDF.'),
         h('button', { class: 'btn', onclick: mostraMappa }, 'Apri la mappa')),
