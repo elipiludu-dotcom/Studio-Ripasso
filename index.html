@@ -270,7 +270,10 @@
     'Scienze': '#F09A57', 'Storia': '#4DB3AD', "Storia dell'arte": '#7DBE96', 'Tecnologia': '#A5B3C2'
   };
   var NOME = 'Stefano'; // il nome nel saluto della home
-  var MAX_ALLEGATI = 4;
+  var MAX_ALLEGATI = 10;
+  var MAX_FILE_MB = 20;          // peso massimo di un file
+  var MAX_DATI_MB = 28;          // PDF e foto insieme (il resto è testo)
+  var MAX_TESTO_TOT = 200000;    // caratteri di testo in tutto
   var ICONE = {
     indietro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
     luna: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>',
@@ -635,7 +638,7 @@
 
   /* ---- foto e file ---- */
   /* ---- Word, Excel, PowerPoint: il testo si legge qui, nel telefono (sono archivi zip di file XML) ---- */
-  var MAX_TESTO_FILE = 40000;
+  var MAX_TESTO_FILE = 60000;
   function xmlDi(zip, nome) {
     var f = zip.file(nome);
     if (!f) return Promise.resolve(null);
@@ -714,7 +717,7 @@
       var est = (/\.([a-z0-9]+)$/i.exec(nomeF) || [0, ''])[1].toLowerCase();
       if (est === 'doc' || est === 'xls' || est === 'ppt') { ko('I file vecchi (.' + est + ') non si leggono: salvali come .' + est + 'x e riprova.'); return; }
       if (est === 'docx' || est === 'xlsx' || est === 'pptx') {
-        if (file.size > 10 * 1024 * 1024) { ko('Il file è troppo grande (massimo 10 MB).'); return; }
+        if (file.size > MAX_FILE_MB * 1024 * 1024) { ko('Il file è troppo grande (massimo ' + MAX_FILE_MB + ' MB).'); return; }
         leggiOffice(file, est).then(function (t) {
           t = String(t || '').trim();
           if (!t) { ko('Non ho trovato testo in questo file (' + nomeF + ').'); return; }
@@ -735,7 +738,7 @@
         return;
       }
       if (file.type === 'application/pdf' || (!file.type && /\.pdf$/i.test(file.name || ''))) {
-        if (file.size > 5 * 1024 * 1024) { ko('Il PDF è troppo grande (massimo 5 MB).'); return; }
+        if (file.size > MAX_FILE_MB * 1024 * 1024) { ko('Il PDF è troppo grande (massimo ' + MAX_FILE_MB + ' MB).'); return; }
         var fr = new FileReader();
         fr.onload = function () { ok({ mime: 'application/pdf', data: String(fr.result).split(',')[1], nome: file.name }); };
         fr.onerror = function () { ko('Non riesco a leggere il file.'); };
@@ -768,7 +771,15 @@
     files.reduce(function (p, f) {
       return p.then(function () {
         if (bozza.allegati.length >= MAX_ALLEGATI) throw 'Puoi caricare al massimo ' + MAX_ALLEGATI + ' file.';
-        return leggiFile(f).then(function (a) { bozza.allegati.push(a); });
+        return leggiFile(f).then(function (a) {
+          var dati = 0, testi = bozza.testo.length;
+          bozza.allegati.forEach(function (x) { dati += x.data ? x.data.length * 0.75 : 0; testi += x.testo ? x.testo.length : 0; });
+          if (a.data && dati + a.data.length * 0.75 > MAX_DATI_MB * 1024 * 1024)
+            throw 'PDF e foto insieme possono pesare al massimo ' + MAX_DATI_MB + ' MB: togli qualche file.';
+          if (a.testo && testi + a.testo.length > MAX_TESTO_TOT)
+            throw 'C\'è troppo testo in tutto: togli qualche file o usa la parte che ti serve.';
+          bozza.allegati.push(a);
+        });
       });
     }, Promise.resolve()).catch(function (e) {
       mostraMsg(msg, typeof e === 'string' ? e : 'Non riesco a leggere il file.');
