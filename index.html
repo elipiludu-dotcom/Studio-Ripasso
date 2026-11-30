@@ -820,7 +820,8 @@
   /* ---- generazione del riassunto: indice, poi una sezione alla volta ---- */
   function materiale() {
     var extra = gen.allegati.filter(function (a) { return a.testo; }).map(function (a) { return '=== ' + a.nome + ' ===\n' + a.testo; });
-    return { materia: gen.materia, testo: [gen.testo].concat(extra).filter(Boolean).join('\n\n'),
+    return { materia: gen.materia, ignoraMateria: gen.ignoraMateria ? true : undefined, pin: gen.pinAdulto || undefined,
+      testo: [gen.testo].concat(extra).filter(Boolean).join('\n\n'),
       immagini: gen.allegati.filter(function (a) { return a.data; }).map(function (a) { return { mime: a.mime, data: a.data }; }) };
   }
 
@@ -909,14 +910,50 @@
   function erroreGen(j) {
     if (j && j.error === 'argomento_aperto') { gen = null; PG = null; caricaStato().then(mostraHome); return; }
     if (!PG || !document.body.contains(PG.fill)) schermataGenera();
-    var bloccato = !!(j && (j.blocked || j.error === 'limite_giornaliero'));
     PG.fermo = true; PG.bar.classList.add('fermo');
-    PG.stTxt.textContent = bloccato ? 'Non posso andare avanti.' : 'Qualcosa non ha funzionato.';
     PG.sub.textContent = '';
-    svuota(PG.errBox);
-    PG.errBox.appendChild(h('p', { class: 'err' }, bloccato ? ((j && j.messaggio) || 'Non posso andare avanti.') : 'Riprova: il lavoro già fatto non va perso.'));
-    if (!bloccato) PG.errBox.appendChild(h('button', { class: 'btn', onclick: avanza }, 'Riprova'));
-    PG.errBox.appendChild(h('button', { class: 'btn sec', onclick: function () { gen = null; PG = null; mostraHome(); } }, 'Torna indietro'));
+    var box = PG.errBox; svuota(box);
+    var torna = h('button', { class: 'btn sec', onclick: function () { gen = null; PG = null; mostraHome(); } }, 'Torna indietro');
+    var erroreAdulto = j && (j.error === 'pin_errato' || j.error === 'bloccato' || j.error === 'pin_non_impostato');
+    // PIN dell'adulto: sblocca solo questo riassunto
+    function chiediAdulto(errTesto) {
+      var pin = h('input', { type: 'password', inputmode: 'numeric', maxlength: '8', 'aria-label': 'PIN adulto' });
+      var ok = h('button', { class: 'btn g', onclick: function () {
+        if (!pin.value) return;
+        gen.pinAdulto = pin.value; avanza();
+      } }, 'Sblocca');
+      pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') ok.click(); });
+      box.appendChild(h('p', { class: 'small', style: 'margin-top:14px' }, 'Chiedi a un adulto: con il suo PIN il riassunto può partire comunque.'));
+      if (errTesto) box.appendChild(h('p', { class: 'err' }, errTesto));
+      box.appendChild(h('div', { style: 'display:flex;gap:10px;align-items:center;justify-content:center' }, pin, ok));
+    }
+    if (j && j.error === 'limite_giornaliero') {
+      PG.stTxt.textContent = 'Non posso andare avanti.';
+      box.appendChild(h('p', { class: 'err' }, j.messaggio || 'Per oggi le richieste sono finite. Riprova domani.'));
+      box.appendChild(torna);
+    } else if (erroreAdulto) {
+      gen.pinAdulto = null;
+      PG.stTxt.textContent = 'Il PIN non è andato bene.';
+      chiediAdulto(testoErrorePin(j));
+      box.appendChild(torna);
+    } else if (j && j.blocked && j.tipo === 'materia') {
+      PG.stTxt.textContent = 'Controlliamo la materia.';
+      box.appendChild(h('p', { class: 'err' }, j.messaggio || 'Il materiale non sembra della materia scelta.'));
+      box.appendChild(h('p', { class: 'small' }, 'Hai scelto la materia giusta? Se sì, puoi continuare.'));
+      box.appendChild(h('button', { class: 'btn', onclick: function () { gen.ignoraMateria = true; avanza(); } }, 'Continua comunque'));
+      box.appendChild(h('button', { class: 'btn sec', onclick: function () { gen = null; PG = null; mostraHome(); } }, 'Cambia materia'));
+    } else if (j && j.blocked) {
+      PG.stTxt.textContent = 'Non posso andare avanti.';
+      box.appendChild(h('p', { class: 'err' }, j.messaggio || 'Questa app serve solo per studiare.'));
+      if (j.tipo === 'modello') box.appendChild(h('button', { class: 'btn', onclick: avanza }, 'Riprova'));
+      chiediAdulto(null);
+      box.appendChild(torna);
+    } else {
+      PG.stTxt.textContent = 'Qualcosa non ha funzionato.';
+      box.appendChild(h('p', { class: 'err' }, 'Riprova: il lavoro già fatto non va perso.'));
+      box.appendChild(h('button', { class: 'btn', onclick: avanza }, 'Riprova'));
+      box.appendChild(torna);
+    }
   }
 
   function avanza() {
