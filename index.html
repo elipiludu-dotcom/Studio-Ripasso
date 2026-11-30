@@ -269,6 +269,7 @@
     'Geometria': '#8A94F0', 'Grammatica': '#6EA6DB', 'Inglese': '#6F94EA', 'Letteratura': '#E3808A',
     'Scienze': '#F09A57', 'Storia': '#4DB3AD', "Storia dell'arte": '#7DBE96', 'Tecnologia': '#A5B3C2'
   };
+  var NOME = 'Stefano'; // il nome nel saluto della home
   var MAX_ALLEGATI = 4;
   var ICONE = {
     indietro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -471,7 +472,7 @@
           sbloccato: 'Hai finito tutte le card!' }[a.stato] || 'Hai un argomento in corso.'),
         h('button', { class: 'btn', onclick: continuaArgomento }, a.stato === 'sbloccato' && a.sblocco ? 'Apri mappa e slide' : 'Continua'),
         a.stato === 'sbloccato' && a.sblocco ? bottoneChiudi() : null);
-      mostra(h('div', {}, menuHome('nuovo'), h('p', {}, 'Ciao! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
+      mostra(h('div', {}, menuHome('nuovo'), h('p', {}, 'Ciao ' + NOME + '! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
       return;
     }
 
@@ -502,7 +503,7 @@
     var crea = h('button', { class: 'btn', onclick: function () { avviaGenerazione(msg); } }, 'Crea il riassunto');
 
     mostra(h('div', {}, menuHome('nuovo'),
-      h('p', {}, 'Ciao! Scegli la materia e dammi il materiale da studiare.'),
+      h('p', {}, 'Ciao ' + NOME + '! Scegli la materia e dammi il materiale da studiare.'),
       h('span', { class: 'lbl' }, '1 · MATERIA'), griglia,
       h('span', { class: 'lbl' }, '2 · MATERIALE'), txt,
       h('div', { class: 'tri' }, btnMic,
