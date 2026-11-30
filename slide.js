@@ -9,6 +9,21 @@
     return ((1 << 24) + (k(r) << 16) + (k(g) << 8) + k(b)).toString(16).slice(1).toUpperCase();
   }
 
+  // sfondo a quadretti (crema con griglia beige) come immagine; se non c'è un browser resta il colore pieno
+  function sfondoQuadretti() {
+    try {
+      if (typeof document === 'undefined') return null;
+      var W = 1600, H = 900, passo = 32, c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      var g = c.getContext('2d');
+      g.fillStyle = '#FBF6EA'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#EADFC6';
+      for (var x = 0; x <= W; x += passo) g.fillRect(x, 0, 2, H);
+      for (var y = 0; y <= H; y += passo) g.fillRect(0, y, W, 2);
+      return c.toDataURL('image/png').replace(/^data:/, '');
+    } catch (e) { return null; }
+  }
+
   function costruisci(PptxGenJS, d, materia, numero, colore) {
     var M = scuro(colore, 0.82), P = new PptxGenJS();
     P.layout = 'LAYOUT_16x9'; // 10 x 5.625 pollici
@@ -16,9 +31,10 @@
     var tot = 4 + (d.colonne || []).length, n = 0;
     var T = { fontFace: FONT, valign: 'middle', margin: 0.05 };
 
+    var quadretti = sfondoQuadretti();
     function nuova(titolo) {
       var s = P.addSlide(); n++;
-      s.background = { color: 'FBF6EA' };
+      s.background = quadretti ? { data: quadretti } : { color: 'FBF6EA' };
       s.addShape(P.ShapeType.rect, { x: 0, y: 0, w: 0.16, h: 5.625, fill: { color: M }, line: { color: M } });
       s.addText(titolo, Object.assign({}, T, { x: 0.5, y: 0.3, w: 9, h: 0.8, fontSize: 28, bold: true, color: M }));
       s.addText(n + ' / ' + tot, Object.assign({}, T, { x: 8.6, y: 5.2, w: 1.2, h: 0.3, fontSize: 10, bold: true, color: 'A8957A', align: 'right' }));
