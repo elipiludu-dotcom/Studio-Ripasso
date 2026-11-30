@@ -80,6 +80,16 @@
   .link { background: none; border: 0; color: var(--sec); font-size: 14px; padding: 12px; text-decoration: underline; font-weight: 700; cursor: pointer; }
   .badge { display: inline-block; color: #fff; font-weight: 700; border-radius: 8px; border: 1.5px solid var(--ink); padding: 3px 12px; font-size: 13px; }
 
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 4px 0 12px; }
+  .tab { min-height: 48px; border-radius: 10px; border: 1.5px solid var(--ink); background: var(--surf); color: var(--txt); font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'Space Grotesk', 'Inter', sans-serif; }
+  .tab.on { background: var(--sel); color: var(--selt); }
+  .voce { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px 14px; margin: 8px 0; border: 1.5px solid var(--ink); border-radius: 12px; background: var(--surf); color: var(--txt); cursor: pointer; font-family: inherit; }
+  .voce .vt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .voce .vt b { font-family: 'Space Grotesk', 'Inter', sans-serif; }
+  .voce .dot { width: 14px; height: 14px; }
+  .filtri { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .filtri button { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid var(--ink); background: var(--surf); color: var(--txt); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .filtri button.on { background: var(--sel); color: var(--selt); }
   /* barra statica (card) */
   .prog { height: 12px; border-radius: 6px; background: var(--track); border: 1.5px solid var(--ink); margin: 16px 0 8px; overflow: hidden; }
   .prog div { height: 100%; background: var(--acc); transition: width .5s ease; }
@@ -461,7 +471,7 @@
           sbloccato: 'Hai finito tutte le card!' }[a.stato] || 'Hai un argomento in corso.'),
         h('button', { class: 'btn', onclick: continuaArgomento }, a.stato === 'sbloccato' && a.sblocco ? 'Apri mappa e slide' : 'Continua'),
         a.stato === 'sbloccato' && a.sblocco ? bottoneChiudi() : null);
-      mostra(h('div', {}, h('p', {}, 'Ciao! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
+      mostra(h('div', {}, menuHome('nuovo'), h('p', {}, 'Ciao! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
       return;
     }
 
@@ -485,19 +495,20 @@
     // perché con "immagini + PDF" Android apre la galleria foto invece delle cartelle.
     var inFoto = h('input', { type: 'file', accept: 'image/*', capture: 'environment', class: 'vh',
       onchange: function () { aggiungiFile(inFoto, lista, msg); } });
-    var inFile = h('input', { type: 'file', accept: 'application/pdf,.pdf', multiple: 'multiple', class: 'vh',
+    var inFile = h('input', { type: 'file', accept: 'application/pdf,.pdf,.docx,.xlsx,.pptx,.txt', multiple: 'multiple', class: 'vh',
       onchange: function () { aggiungiFile(inFile, lista, msg); } });
     var lista = h('div', {});
     var msg = h('p', { class: 'err hidden' });
     var crea = h('button', { class: 'btn', onclick: function () { avviaGenerazione(msg); } }, 'Crea il riassunto');
 
-    mostra(h('div', {},
+    mostra(h('div', {}, menuHome('nuovo'),
       h('p', {}, 'Ciao! Scegli la materia e dammi il materiale da studiare.'),
       h('span', { class: 'lbl' }, '1 · MATERIA'), griglia,
       h('span', { class: 'lbl' }, '2 · MATERIALE'), txt,
       h('div', { class: 'tri' }, btnMic,
         h('label', { class: 'tbtn' }, 'Foto', inFoto),
         h('label', { class: 'tbtn' }, 'File / PDF', inFile)),
+      h('p', { class: 'small' }, 'Con «File / PDF» puoi caricare PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) e file di testo.'),
       micMsg, lista, msg, crea, pieDiPagina), opz);
     disegnaAllegati(lista);
   }
@@ -509,7 +520,7 @@
       if (!window.confirm('Hai scaricato mappa e slide? Poi potrai iniziare un nuovo argomento.')) return;
       b.disabled = true; mostraMsg(msg, '');
       chiama({ task: 'chiudi_argomento' }).then(function (j) {
-        if (j.ok) { stato.aperto = null; bozza = nuovaBozza(); mostraHome(); return; }
+        if (j.ok) { stato.aperto = null; bozza = nuovaBozza(); archivio = null; mostraHome(); return; }
         b.disabled = false; mostraMsg(msg, 'Non sono riuscito a chiudere l\'argomento. Riprova.');
       }).catch(function (e) {
         b.disabled = false;
@@ -518,6 +529,94 @@
       });
     } }, 'Ho finito: nuovo argomento');
     return h('div', {}, b, msg);
+  }
+
+  /* ---- menu: nuovo argomento / i miei argomenti ---- */
+  function menuHome(attivo) {
+    return h('div', { class: 'tabs' },
+      h('button', { class: 'tab' + (attivo === 'nuovo' ? ' on' : ''), onclick: mostraHome }, 'Nuovo argomento'),
+      h('button', { class: 'tab' + (attivo === 'arch' ? ' on' : ''), onclick: mostraArchivio }, 'I miei argomenti'));
+  }
+  function opzHome() { return { logo: true, destra: h('button', { class: 'link', onclick: esci }, 'Esci') }; }
+
+  var archivio = null;      // elenco degli argomenti conclusi
+  var archApri = {};        // argomenti conclusi già caricati (riassunto, mappa, slide)
+  var filtroMat = null;
+
+  function mostraArchivio() {
+    var zona = h('div', {}, h('p', { class: 'small' }, 'Carico i tuoi argomenti…'));
+    mostra(h('div', {}, menuHome('arch'), zona), opzHome());
+    chiama({ task: 'archivio' }).then(function (j) {
+      if (!j || !j.ok) throw j;
+      archivio = j.voci; disegnaArchivio(zona);
+    }).catch(function (e) {
+      if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+      svuota(zona);
+      zona.appendChild(h('p', { class: 'err' }, 'Non riesco a caricare i tuoi argomenti.'));
+      zona.appendChild(h('button', { class: 'btn', onclick: mostraArchivio }, 'Riprova'));
+    });
+  }
+
+  function disegnaArchivio(zona) {
+    svuota(zona);
+    if (!archivio.length) {
+      zona.appendChild(h('div', { class: 'card center' }, h('p', {}, 'Qui compariranno gli argomenti che concludi: riassunto, mappa e slide.')));
+      return;
+    }
+    var presenti = [];
+    archivio.forEach(function (v) { if (presenti.indexOf(v.materia) < 0) presenti.push(v.materia); });
+    if (filtroMat && presenti.indexOf(filtroMat) < 0) filtroMat = null;
+    if (presenti.length > 1) {
+      var f = h('div', { class: 'filtri' });
+      [null].concat(presenti).forEach(function (m) {
+        f.appendChild(h('button', { class: filtroMat === m ? 'on' : '', onclick: function () { filtroMat = m; disegnaArchivio(zona); } },
+          m ? puntoMat(m) : null, m || 'Tutte'));
+      });
+      zona.appendChild(f);
+    }
+    archivio.filter(function (v) { return !filtroMat || v.materia === filtroMat; }).forEach(function (v) {
+      zona.appendChild(h('button', { class: 'voce', onclick: function () { mostraArchivioVoce(v); } }, puntoMat(v.materia),
+        h('span', { class: 'vt' }, h('b', {}, v.materia + ' · Mappa ' + pad(v.numero)), h('span', {}, v.titolo))));
+    });
+  }
+
+  function mostraArchivioVoce(v) {
+    var zona = h('div', {}, h('p', { class: 'small' }, 'Apro l\'argomento…'));
+    var opz = { titolo: v.materia + ' · Mappa ' + pad(v.numero), mat: v.materia, indietro: mostraArchivio, home: mostraHome };
+    mostra(zona, opz);
+    function disegna(a) {
+      svuota(zona);
+      zona.appendChild(h('h1', {}, a.titolo));
+      zona.appendChild(h('div', { class: 'card' }, h('b', {}, 'Riassunto'), h('p', { class: 'small' }, 'Lo rileggi e lo scarichi in PDF (A4).'),
+        h('button', { class: 'btn', onclick: function () { mostraRiassuntoArch(a); } }, 'Apri il riassunto')));
+      if (a.sblocco) {
+        zona.appendChild(h('div', { class: 'card' }, h('b', {}, 'Mappa concettuale (A4)'), h('p', { class: 'small' }, 'Si può modificare e salvare in PDF.'),
+          h('button', { class: 'btn', onclick: function () { mostraMappa(a); } }, 'Apri la mappa')));
+        zona.appendChild(h('div', { class: 'card' }, h('b', {}, 'Slide per l\'esposizione'), h('p', { class: 'small' }, 'File .pptx da aprire in Canva o PowerPoint.'),
+          h('button', { class: 'btn', onclick: function () { mostraSlide(a); } }, 'Apri le slide')));
+      } else {
+        zona.appendChild(h('p', { class: 'small' }, 'Mappa e slide non sono state create per questo argomento.'));
+      }
+    }
+    if (archApri[v.id]) { disegna(archApri[v.id]); return; }
+    chiama({ task: 'archivio_apri', id: v.id }).then(function (j) {
+      if (!j || !j.ok) throw j;
+      archApri[v.id] = j.argomento; disegna(j.argomento);
+    }).catch(function (e) {
+      if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+      svuota(zona);
+      zona.appendChild(h('p', { class: 'err' }, 'Non riesco ad aprire questo argomento.'));
+      zona.appendChild(h('button', { class: 'btn', onclick: function () { mostraArchivioVoce(v); } }, 'Riprova'));
+    });
+  }
+
+  function mostraRiassuntoArch(a) {
+    var doc = leggiDoc(a);
+    var pdf = h('button', { class: 'btn', onclick: function () { scaricaPdf(a, doc); } }, 'Scarica il PDF (A4)');
+    mostra(h('div', {},
+      h('span', { class: 'badge', style: 'background:color-mix(in srgb,' + colore(a.materia) + ' 82%, #000)' }, 'RIASSUNTO'),
+      h('h1', {}, a.titolo), disegnaDoc(doc, a.materia), h('div', { class: 'stick' }, pdf)),
+      { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: function () { mostraArchivioVoce(a); }, home: mostraHome });
   }
 
   function continuaArgomento() {
@@ -534,8 +633,106 @@
   }
 
   /* ---- foto e file ---- */
+  /* ---- Word, Excel, PowerPoint: il testo si legge qui, nel telefono (sono archivi zip di file XML) ---- */
+  var MAX_TESTO_FILE = 40000;
+  function xmlDi(zip, nome) {
+    var f = zip.file(nome);
+    if (!f) return Promise.resolve(null);
+    return f.async('string').then(function (t) { return new DOMParser().parseFromString(t, 'application/xml'); });
+  }
+  function testoParagrafi(doc, tagP, tagT) {
+    var righe = [];
+    Array.prototype.forEach.call(doc.getElementsByTagName(tagP), function (p) {
+      var r = '';
+      Array.prototype.forEach.call(p.getElementsByTagName('*'), function (n) {
+        if (n.nodeName === tagT) r += n.textContent;
+        else if (n.nodeName === 'w:tab') r += ' ';
+        else if (n.nodeName === 'w:br' || n.nodeName === 'a:br') r += '\n';
+      });
+      if (r.trim()) righe.push(r.trim());
+    });
+    return righe;
+  }
+  function numeroNome(n) { return Number((/(\d+)\.xml$/.exec(n) || [0, 0])[1]); }
+  function leggiOffice(file, tipo) {
+    if (!window.JSZip) return Promise.reject('Non riesco ad aprire questo tipo di file. Ricarica la pagina.');
+    return window.JSZip.loadAsync(file).then(function (zip) {
+      var nomi = Object.keys(zip.files);
+      if (tipo === 'docx') {
+        return xmlDi(zip, 'word/document.xml').then(function (d) { return d ? testoParagrafi(d, 'w:p', 'w:t').join('\n') : ''; });
+      }
+      if (tipo === 'pptx') {
+        var sl = nomi.filter(function (n) { return /^ppt\/slides\/slide\d+\.xml$/.test(n); }).sort(function (a, b) { return numeroNome(a) - numeroNome(b); });
+        return sl.reduce(function (p, n, i) {
+          return p.then(function (acc) {
+            return xmlDi(zip, n).then(function (d) {
+              var r = d ? testoParagrafi(d, 'a:p', 'a:t') : [];
+              if (r.length) acc.push('Diapositiva ' + (i + 1) + ':\n' + r.join('\n'));
+              return acc;
+            });
+          });
+        }, Promise.resolve([])).then(function (acc) { return acc.join('\n\n'); });
+      }
+      // xlsx: testi condivisi + celle di ogni foglio
+      return xmlDi(zip, 'xl/sharedStrings.xml').then(function (ss) {
+        var cond = [];
+        if (ss) Array.prototype.forEach.call(ss.getElementsByTagName('si'), function (si) {
+          var t = ''; Array.prototype.forEach.call(si.getElementsByTagName('t'), function (x) { t += x.textContent; }); cond.push(t);
+        });
+        return xmlDi(zip, 'xl/workbook.xml').then(function (wb) {
+          var nomiFogli = wb ? Array.prototype.map.call(wb.getElementsByTagName('sheet'), function (x) { return x.getAttribute('name'); }) : [];
+          var fogli = nomi.filter(function (n) { return /^xl\/worksheets\/sheet\d+\.xml$/.test(n); }).sort(function (a, b) { return numeroNome(a) - numeroNome(b); });
+          return fogli.reduce(function (p, n, i) {
+            return p.then(function (acc) {
+              return xmlDi(zip, n).then(function (d) {
+                var righe = [];
+                if (d) Array.prototype.slice.call(d.getElementsByTagName('row'), 0, 1000).forEach(function (rw) {
+                  var celle = [];
+                  Array.prototype.forEach.call(rw.getElementsByTagName('c'), function (c) {
+                    var t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], val = '';
+                    if (t === 's' && v) val = cond[Number(v.textContent)] || '';
+                    else if (t === 'inlineStr') val = c.textContent;
+                    else if (v) val = v.textContent;
+                    if (String(val).trim()) celle.push(String(val).trim());
+                  });
+                  if (celle.length) righe.push(celle.join(' | '));
+                });
+                if (righe.length) acc.push('Foglio ' + (nomiFogli[i] || (i + 1)) + ':\n' + righe.join('\n'));
+                return acc;
+              });
+            });
+          }, Promise.resolve([])).then(function (acc) { return acc.join('\n\n'); });
+        });
+      });
+    }, function () { return Promise.reject('Non riesco ad aprire il file: forse è rovinato o protetto da password.'); });
+  }
+
   function leggiFile(file) {
     return new Promise(function (ok, ko) {
+      var nomeF = file.name || '';
+      var est = (/\.([a-z0-9]+)$/i.exec(nomeF) || [0, ''])[1].toLowerCase();
+      if (est === 'doc' || est === 'xls' || est === 'ppt') { ko('I file vecchi (.' + est + ') non si leggono: salvali come .' + est + 'x e riprova.'); return; }
+      if (est === 'docx' || est === 'xlsx' || est === 'pptx') {
+        if (file.size > 10 * 1024 * 1024) { ko('Il file è troppo grande (massimo 10 MB).'); return; }
+        leggiOffice(file, est).then(function (t) {
+          t = String(t || '').trim();
+          if (!t) { ko('Non ho trovato testo in questo file (' + nomeF + ').'); return; }
+          var tag = t.length > MAX_TESTO_FILE ? ' (solo la parte iniziale)' : '';
+          ok({ testo: t.slice(0, MAX_TESTO_FILE), nome: nomeF + tag });
+        }, ko);
+        return;
+      }
+      if (est === 'txt' || file.type === 'text/plain') {
+        var fr0 = new FileReader();
+        fr0.onload = function () {
+          var t = String(fr0.result || '').trim();
+          if (!t) { ko('Il file di testo è vuoto.'); return; }
+          ok({ testo: t.slice(0, MAX_TESTO_FILE), nome: nomeF + (t.length > MAX_TESTO_FILE ? ' (solo la parte iniziale)' : '') });
+        };
+        fr0.onerror = function () { ko('Non riesco a leggere il file.'); };
+        fr0.readAsText(file);
+        return;
+      }
       if (file.type === 'application/pdf' || (!file.type && /\.pdf$/i.test(file.name || ''))) {
         if (file.size > 5 * 1024 * 1024) { ko('Il PDF è troppo grande (massimo 5 MB).'); return; }
         var fr = new FileReader();
@@ -558,7 +755,7 @@
         img.onerror = function () { ko('Non riesco a leggere l\'immagine.'); };
         img.src = url;
       } else {
-        ko('Formato non supportato: usa foto o PDF.');
+        ko('Formato non supportato: usa foto, PDF, Word, Excel o PowerPoint.');
       }
     });
   }
@@ -610,8 +807,9 @@
 
   /* ---- generazione del riassunto: indice, poi una sezione alla volta ---- */
   function materiale() {
-    return { materia: gen.materia, testo: gen.testo,
-      immagini: gen.allegati.map(function (a) { return { mime: a.mime, data: a.data }; }) };
+    var extra = gen.allegati.filter(function (a) { return a.testo; }).map(function (a) { return '=== ' + a.nome + ' ===\n' + a.testo; });
+    return { materia: gen.materia, testo: [gen.testo].concat(extra).filter(Boolean).join('\n\n'),
+      immagini: gen.allegati.filter(function (a) { return a.data; }).map(function (a) { return { mime: a.mime, data: a.data }; }) };
   }
 
   function avviaGenerazione(msg) {
@@ -1064,8 +1262,9 @@
     return pagina;
   }
 
-  function mostraMappa() {
-    var a = stato.aperto, m = a.sblocco.mappa;
+  function mostraMappa(arg) {
+    var arch = !!(arg && arg.materia); // dall'archivio arriva l'argomento; dal pulsante arriva solo l'evento
+    var a = arch ? arg : stato.aperto, m = a.sblocco.mappa;
     var pagina = mappaDom(m, a.materia, a.numero);
     var larg = Math.min(main.clientWidth || 600, 794);
     var sc = Math.min(1, (larg - 36) / 794);
@@ -1086,7 +1285,7 @@
     mostra(h('div', {},
       h('p', { class: 'small' }, 'Tocca un testo per modificarlo. Pizzica per ingrandire. La cornice resta ferma.'),
       wrap, pdf),
-      { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: mostraSbloccato, home: mostraHome });
+      { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: arch ? function () { mostraArchivioVoce(a); } : mostraSbloccato, home: mostraHome });
     adattaMappa(pagina); // serve la pagina già nel documento per misurarla
   }
 
@@ -1140,8 +1339,9 @@
       out.map(function (sl) { return h('div', { class: 'stg' }, sl); }));
   }
 
-  function mostraSlide() {
-    var a = stato.aperto, d = a.sblocco.slide;
+  function mostraSlide(arg) {
+    var arch = !!(arg && arg.materia);
+    var a = arch ? arg : stato.aperto, d = a.sblocco.slide;
     var th = stageSlide(d, a);
     var msg = h('p', { class: 'err hidden' });
     var dl = h('button', { class: 'btn', onclick: function () {
@@ -1163,7 +1363,7 @@
       dl, msg,
       h('div', { class: 'card' }, h('b', {}, 'Come aprirle in Canva'),
         h('p', {}, '1. Scarica il file .pptx. 2. Apri Canva e premi Crea un design, poi Importa file. 3. Scegli il file: ogni slide è modificabile.'))),
-      { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: mostraSbloccato, home: mostraHome });
+      { titolo: a.materia + ' · Mappa ' + pad(a.numero), mat: a.materia, indietro: arch ? function () { mostraArchivioVoce(a); } : mostraSbloccato, home: mostraHome });
   }
 
   /* ---- sblocco: mappa e slide ---- */
