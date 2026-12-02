@@ -90,6 +90,40 @@
   .filtri { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
   .filtri button { min-height: 36px; padding: 0 12px; border-radius: 18px; border: 1.5px solid var(--ink); background: var(--surf); color: var(--txt); font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
   .filtri button.on { background: var(--sel); color: var(--selt); }
+
+  /* home a tre pulsanti, argomenti in sospeso, archivio */
+  .hub { display: flex; flex-direction: column; gap: 14px; margin: 18px 0 8px; }
+  .hb { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 0 20px; border-radius: 16px; border: 2px solid var(--acc); background: var(--surf); color: var(--sec); font-size: 19px; font-weight: 700; cursor: pointer; text-align: left; font-family: 'Space Grotesk', 'Inter', sans-serif; }
+  .hb i { display: flex; flex: none; } .hb svg { width: 26px; height: 26px; }
+  .hb .t { flex: 1; }
+  .hb.p { background: var(--acc); color: var(--acct); border-color: var(--ink); box-shadow: 0 3px 0 var(--ink); }
+  .hb.r { border-color: var(--err); color: var(--err); }
+  .nb { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 15px; background: var(--err); color: var(--bg); font-size: 16px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+  .avv { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--wbg); border: 1.5px solid var(--wbd); color: var(--wtx); font-size: 15px; font-weight: 700; margin: 14px 0; }
+  .avv svg { width: 22px; height: 22px; flex: none; }
+  .gm { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: var(--sec); margin: 18px 0 8px; font-family: 'Space Grotesk', 'Inter', sans-serif; }
+  .sc { display: flex; flex-direction: column; gap: 10px; border: 2px solid var(--err); border-radius: 16px; background: var(--surf); padding: 14px 16px; margin: 8px 0; }
+  .sc .tp { display: flex; align-items: center; gap: 10px; }
+  .nn { font-weight: 800; font-size: 17px; color: var(--err); font-family: 'Space Grotesk', 'Inter', sans-serif; min-width: 30px; }
+  .tt { flex: 1; font-size: 16px; font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+  .tg2 { padding: 3px 10px; border-radius: 12px; background: var(--wbg); color: var(--wtx); font-size: 12px; font-weight: 800; flex: none; }
+  .tg2.i { background: var(--err); color: var(--bg); }
+  .tg2.c { background: var(--info); color: var(--sec); }
+  .pas { display: flex; gap: 4px; } .pas i { flex: 1; height: 6px; border-radius: 3px; background: var(--wbg); border: 1px solid var(--wbd); } .pas i.on { background: var(--err); }
+  .sc .az { display: flex; align-items: center; gap: 8px; } .sc .az .btn { margin: 0; flex: 1; min-height: 48px; font-size: 16px; }
+  .lk { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 10px; background: none; border: 0; color: var(--mut); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .lk svg { width: 16px; height: 16px; }
+  .rg { display: flex; align-items: center; gap: 4px; border: 2px solid var(--line); border-radius: 12px; background: var(--surf); margin: 6px 0; padding-right: 4px; }
+  .rg.no { border-color: var(--err); }
+  .rg .rb { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 6px 0 12px; background: none; border: 0; color: var(--txt); text-align: left; font-family: inherit; cursor: pointer; min-width: 0; }
+  .rg .rb.fisso { cursor: default; }
+  .rg.no .tt { color: var(--err); }
+  .rg:not(.no) .nn { color: var(--sec); }
+  .card.rosso { border-color: var(--err); border-width: 2px; }
+  .rs { color: var(--err); font-weight: 800; }
+  .op { display: flex; flex-direction: column; gap: 4px; width: 100%; text-align: left; padding: 16px 18px; margin: 12px 0 0; border-radius: 16px; border: 2px solid var(--acc); background: var(--surf); color: var(--sec); cursor: pointer; font-family: inherit; }
+  .op b { font-size: 18px; font-family: 'Space Grotesk', 'Inter', sans-serif; } .op span { font-size: 14px; color: var(--mut); }
+  .op.n { border-color: var(--line); color: var(--txt); }
   /* barra statica (card) */
   .prog { height: 12px; border-radius: 6px; background: var(--track); border: 1.5px solid var(--ink); margin: 16px 0 8px; overflow: hidden; }
   .prog div { height: 100%; background: var(--acc); transition: width .5s ease; }
@@ -281,6 +315,14 @@
     casa: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>'
   };
 
+  var ICONE2 = { // icone fisse del programma
+    piu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+    archivio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4zM4 7l2-3h12l2 3M9 12h6"/></svg>',
+    orologio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    allerta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2zM12 10v5M12 18h.01"/></svg>',
+    lucchetto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>'
+  };
+
   function $(id) { return document.getElementById(id); }
   var main = $('main');
 
@@ -295,8 +337,9 @@
   var gen = null;          // generazione del riassunto in corso
   var timerId = null;
 
-  function nuovaBozza() { return { materia: null, testo: '', allegati: [] }; }
-  function pad(n) { return ('00' + n).slice(-3); }
+  function nuovaBozza() { return { materia: null, testo: '', allegati: [], rifai: null }; }
+  function pad(n) { var q = String(n).split('.'); return ('00' + q[0]).slice(-3) + (q[1] ? '.' + q[1] : ''); }
+  var schermata = null;    // quale schermata è aperta (per aggiornare la home in secondo piano)
   function colore(m) { return COLORI[m] || '#2E8B57'; }
 
   /* ---- costruzione sicura degli elementi (nessun testo esterno diventa HTML) ---- */
@@ -365,6 +408,7 @@
     if (o.home) b.appendChild(iconaBtn(ICONE.casa, 'Home', o.home));
   }
   function mostra(el, opzioni) {
+    schermata = null;
     if (timerId) { clearInterval(timerId); timerId = null; }
     barra(opzioni);
     svuota(main); main.appendChild(el);
@@ -387,7 +431,9 @@
   function caricaStato() {
     return chiama({ task: 'stato' }).then(function (j) {
       if (!j || !j.ok) throw { codice: 'errore' };
-      stato = j;
+      var aperto = stato && stato.aperto; // l'argomento che sto usando in questo momento non va perso
+      stato = j; stato.t0 = Date.now();
+      if (aperto) stato.aperto = aperto;
     });
   }
 
@@ -458,32 +504,45 @@
     schermataLogin();
   }
 
-  /* ---- home: nuovo argomento oppure argomento in corso ---- */
-  function mostraHome() {
-    var esciBtn = h('button', { class: 'link', onclick: esci }, 'Esci');
-    var opz = { logo: true, destra: esciBtn };
-    var pieDiPagina = h('div', { class: 'center' },
-      h('button', { class: 'link', onclick: apriAdulto }, 'Area adulto'));
+  /* ---- home: tre pulsanti (nuovo argomento, archivio, in sospeso) ---- */
+  function icona(svg) { var i = h('i'); i.innerHTML = svg; return i; } // solo icone fisse del programma
+  function bottoneHub(cl, svg, testo, fn, extra) {
+    return h('button', { class: 'hb ' + cl, onclick: function () { fn(); } }, icona(svg), h('span', { class: 't' }, testo), extra);
+  }
+  function lockLink(testo, fn) {
+    return h('button', { class: 'lk', onclick: function () { fn(); } }, icona(ICONE2.lucchetto), testo);
+  }
+  function nSospesi() { return stato && stato.sospesi ? stato.sospesi.length : 0; }
+  function sospesoDi(m) { return ((stato && stato.sospesi) || []).filter(function (x) { return x.materia === m; })[0] || null; }
 
-    if (stato && stato.aperto) {
-      var a = stato.aperto;
-      var c = h('div', { class: 'card' },
-        h('span', { class: 'badge', style: 'background:' + colore(a.materia) }, a.materia + ' · Mappa ' + pad(a.numero)),
-        h('h1', {}, a.titolo),
-        h('p', {}, a.stato === 'sbloccato' && a.sblocco ? 'Mappa e slide sono pronte. Quando le hai scaricate, chiudi l\'argomento per iniziarne uno nuovo.'
-          : { pausa: 'Sei in pausa di studio.', card: 'Le card di ripasso ti aspettano.',
-          sbloccato: 'Hai finito tutte le card!' }[a.stato] || 'Hai un argomento in corso.'),
-        h('button', { class: 'btn', onclick: continuaArgomento }, a.stato === 'sbloccato' && a.sblocco ? 'Apri mappa e slide' : 'Continua'),
-        a.stato === 'sbloccato' && a.sblocco ? bottoneChiudi() : null);
-      mostra(h('div', {}, menuHome('nuovo'), h('p', {}, 'Ciao ' + NOME + '! Finisci questo argomento prima di iniziarne un altro.'), c, pieDiPagina), opz);
-      return;
+  function mostraHome(opz) {
+    var n = nSospesi();
+    var corpo = h('div', {},
+      h('h1', {}, 'Ciao ', hl(NOME), '!'),
+      h('p', {}, 'Cosa studiamo oggi?'),
+      h('div', { class: 'hub' },
+        bottoneHub('p', ICONE2.piu, 'Nuovo argomento', mostraNuovo),
+        bottoneHub('', ICONE2.archivio, 'Archivio', mostraArchivio),
+        bottoneHub(n ? 'r' : '', ICONE2.orologio, 'In sospeso', mostraSospesi, n ? h('span', { class: 'nb' }, String(n)) : null)),
+      n ? h('div', { class: 'avv' }, icona(ICONE2.allerta), n === 1 ? 'Hai 1 argomento da finire' : 'Hai ' + n + ' argomenti da finire') : null,
+      h('div', { class: 'center' }, h('button', { class: 'link', onclick: apriAdulto }, 'Area adulto')));
+    mostra(corpo, { logo: true, destra: h('button', { class: 'link', onclick: esci }, 'Esci') });
+    schermata = 'home';
+    if (opz !== true) { // aggiorno in secondo piano il numero degli argomenti da finire
+      caricaStato().then(function () { if (schermata === 'home') mostraHome(true); }).catch(function () {});
     }
+  }
 
+  /* ---- nuovo argomento ---- */
+  function mostraNuovo() {
     var griglia = h('div', { class: 'mat' });
     Object.keys(COLORI).forEach(function (m) {
       griglia.appendChild(h('button', { class: 'm' + (bozza.materia === m ? ' on' : ''),
         onclick: function () {
+          var s = sospesoDi(m);
+          if (s) { mostraBlocco(s); return; }
           bozza.materia = m;
+          if (bozza.rifai && bozza.rifai.materia !== m) bozza.rifai = null;
           Array.prototype.forEach.call(griglia.children, function (b) { b.classList.toggle('on', b.textContent === m); });
         } }, puntoMat(m), m));
     });
@@ -504,16 +563,18 @@
     var lista = h('div', {});
     var msg = h('p', { class: 'err hidden' });
     var crea = h('button', { class: 'btn', onclick: function () { avviaGenerazione(msg); } }, 'Crea il riassunto');
+    var rifai = bozza.rifai ? h('div', { class: 'dint' }, h('b', {}, 'Rifai: '), 'stai rifacendo «' + bozza.rifai.titolo + '». Sarà il ',
+      h('b', {}, bozza.rifai.numero), '. Carica di nuovo il materiale.') : null;
 
-    mostra(h('div', {}, menuHome('nuovo'),
-      h('p', {}, 'Ciao ' + NOME + '! Scegli la materia e dammi il materiale da studiare.'),
+    mostra(h('div', {}, rifai,
+      h('p', {}, 'Scegli la materia e dammi il materiale da studiare.'),
       h('span', { class: 'lbl' }, '1 · MATERIA'), griglia,
       h('span', { class: 'lbl' }, '2 · MATERIALE'), txt,
       h('div', { class: 'tri' }, btnMic,
         h('label', { class: 'tbtn' }, 'Foto', inFoto),
         h('label', { class: 'tbtn' }, 'File / PDF', inFile)),
       h('p', { class: 'small' }, 'Con «File / PDF» puoi caricare PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx) e file di testo.'),
-      micMsg, lista, msg, crea, pieDiPagina), opz);
+      micMsg, lista, msg, crea), { titolo: 'Nuovo argomento', indietro: mostraHome });
     disegnaAllegati(lista);
   }
 
@@ -521,67 +582,223 @@
   function bottoneChiudi() {
     var msg = h('p', { class: 'err hidden' });
     var b = h('button', { class: 'btn no', onclick: function () {
-      if (!window.confirm('Hai scaricato mappa e slide? Poi potrai iniziare un nuovo argomento.')) return;
+      if (!window.confirm('Hai scaricato mappa e slide? Poi l\'argomento si chiude e passa nell\'Archivio.')) return;
       b.disabled = true; mostraMsg(msg, '');
-      chiama({ task: 'chiudi_argomento' }).then(function (j) {
-        if (j.ok) { stato.aperto = null; bozza = nuovaBozza(); archivio = null; mostraHome(); return; }
+      chiama({ task: 'chiudi_argomento', id: stato.aperto.id }).then(function (j) {
+        if (j.ok) {
+          stato.aperto = null; bozza = nuovaBozza(); archivio = null;
+          caricaStato().then(mostraHome).catch(function () { mostraHome(); });
+          return;
+        }
         b.disabled = false; mostraMsg(msg, 'Non sono riuscito a chiudere l\'argomento. Riprova.');
       }).catch(function (e) {
         b.disabled = false;
         if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
         mostraMsg(msg, 'Non riesco a collegarmi. Riprova.');
       });
-    } }, 'Ho finito: nuovo argomento');
+    } }, 'Ho finito: chiudi l\'argomento');
     return h('div', {}, b, msg);
   }
 
-  /* ---- menu: nuovo argomento / i miei argomenti ---- */
-  function menuHome(attivo) {
-    return h('div', { class: 'tabs' },
-      h('button', { class: 'tab' + (attivo === 'nuovo' ? ' on' : ''), onclick: mostraHome }, 'Nuovo argomento'),
-      h('button', { class: 'tab' + (attivo === 'arch' ? ' on' : ''), onclick: mostraArchivio }, 'I miei argomenti'));
+  /* ---- argomenti in sospeso: uno per materia ---- */
+  function fermoA(s) {
+    if (s.stato === 'pausa') {
+      var resto = Math.ceil((s.pausaFine - (stato.adesso + (Date.now() - stato.t0))) / 60000);
+      return 'pausa' + (resto > 0 ? ' · restano ' + resto + ' min' : ' · finita');
+    }
+    return { riassunto: 'riassunto', card: 'card di ripasso', sbloccato: s.mappaPronta ? 'mappa e slide pronte' : 'mappa e slide' }[s.stato] || 'in corso';
   }
-  function opzHome() { return { logo: true, destra: h('button', { class: 'link', onclick: esci }, 'Esci') }; }
+  function passiFatti(s) { return { riassunto: 1, pausa: 2, card: 3, sbloccato: s.mappaPronta ? 5 : 4 }[s.stato] || 1; }
 
-  var archivio = null;      // elenco degli argomenti conclusi
+  function perMateria(lista) { // [{materia, voci}] nell'ordine delle materie, voci in ordine di creazione
+    var out = [];
+    Object.keys(COLORI).forEach(function (m) {
+      var v = lista.filter(function (x) { return x.materia === m; });
+      if (v.length) out.push({ materia: m, voci: v });
+    });
+    return out;
+  }
+
+  function apriSospeso(id) {
+    chiama({ task: 'apri_argomento', id: id }).then(function (j) {
+      if (!j || !j.ok) throw j;
+      stato.aperto = j.argomento; continuaArgomento();
+    }).catch(function (e) {
+      if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+      caricaStato().then(mostraHome).catch(function () { mostraHome(); });
+    });
+  }
+
+  function mostraSospesi() {
+    var zona = h('p', { class: 'small' }, 'Carico…');
+    mostra(h('div', {}, h('h1', {}, 'In sospeso'),
+      h('p', { class: 'small' }, 'Un argomento aperto per materia. Riprendi da dove ti eri fermato.'), zona), { titolo: 'In sospeso', indietro: mostraHome });
+    schermata = 'sospesi';
+    function disegna() {
+      var box = h('div', {});
+      if (!nSospesi()) box.appendChild(h('div', { class: 'card center' }, h('p', {}, 'Non hai argomenti da finire. Bravo!')));
+      perMateria(stato.sospesi).forEach(function (g) {
+        box.appendChild(h('div', { class: 'gm' }, puntoMat(g.materia), g.materia));
+        g.voci.forEach(function (s) {
+          var passi = h('div', { class: 'pas', 'aria-hidden': 'true' });
+          for (var i = 0; i < 5; i++) passi.appendChild(h('i', { class: i < passiFatti(s) ? 'on' : '' }));
+          box.appendChild(h('div', { class: 'sc' },
+            h('div', { class: 'tp' }, h('span', { class: 'nn' }, s.numero), h('span', { class: 'tt' }, s.titolo), h('span', { class: 'tg2' }, 'Da finire')),
+            passi,
+            h('div', { class: 'small' }, 'Fermo a: ', h('b', {}, fermoA(s))),
+            h('div', { class: 'az' },
+              h('button', { class: 'btn', onclick: function () { apriSospeso(s.id); } }, 'Riprendi'),
+              lockLink('Interrompi', function () { schermataInterrompi(s); }))));
+        });
+      });
+      zona.replaceWith(box); zona = box;
+    }
+    caricaStato().then(function () { if (schermata === 'sospesi') disegna(); }).catch(function (e) {
+      if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+      zona.textContent = 'Non riesco a caricare gli argomenti.';
+    });
+  }
+
+  /* materia che ha già un argomento aperto: l'app non ne fa partire un altro */
+  function mostraBlocco(s) {
+    mostra(h('div', {},
+      h('div', { class: 'card rosso' },
+        h('div', { class: 'gm', style: 'margin-top:0' }, puntoMat(s.materia), s.materia),
+        h('h1', {}, 'Hai ancora un argomento aperto in ' + s.materia),
+        h('p', {}, h('b', { class: 'rs' }, s.numero + ' ' + s.titolo), ' è fermo a: ' + fermoA(s) + '. Finiscilo prima di iniziarne un altro in questa materia. In un\'altra materia puoi iniziare quando vuoi.'),
+        h('button', { class: 'btn', onclick: function () { apriSospeso(s.id); } }, 'Riprendi ' + s.numero),
+        h('button', { class: 'btn sec', onclick: function () { bozza.materia = null; mostraNuovo(); } }, 'Scegli un\'altra materia')),
+      h('div', { class: 'center' }, lockLink('Area adulto: interrompi e ricomincia', function () { schermataInterrompi(s); }))),
+      { titolo: s.materia, mat: s.materia, indietro: mostraNuovo });
+  }
+
+  /* azione protetta dal PIN dell'adulto (interrompere, rifare) */
+  function schermataAdulto(o) {
+    var pin = h('input', { type: 'password', inputmode: 'numeric', maxlength: '8', 'aria-label': 'PIN adulto' });
+    var msg = h('p', { class: 'err hidden' });
+    var ok = h('button', { class: 'btn ' + (o.rosso ? 'no' : ''), onclick: function () {
+      if (!pin.value) { mostraMsg(msg, 'Inserisci il PIN.'); return; }
+      ok.disabled = true; mostraMsg(msg, '');
+      o.azione(pin.value).then(function (j) {
+        ok.disabled = false;
+        if (j && j.ok) { o.fatto(j, pin.value); return; }
+        mostraMsg(msg, testoErrorePin(j || {}));
+      }).catch(function (e) {
+        ok.disabled = false;
+        if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+        mostraMsg(msg, 'Non riesco a collegarmi. Riprova.');
+      });
+    } }, o.okTesto);
+    pin.addEventListener('keydown', function (e) { if (e.key === 'Enter') ok.click(); });
+    mostra(h('div', {}, h('div', { class: 'card', style: 'border-color:var(--acc);border-width:2px' },
+      h('div', { class: 'gm', style: 'margin-top:0' }, icona(ICONE2.lucchetto), 'Area adulto'),
+      h('h1', {}, o.titolo), h('p', {}, o.testo),
+      h('span', { class: 'lbl' }, 'INSERISCI IL PIN ADULTO'), pin, msg, ok,
+      h('button', { class: 'btn sec', onclick: o.annulla }, 'Annulla'))), { titolo: 'Area adulto', indietro: o.annulla });
+    setTimeout(function () { pin.focus(); }, 50);
+  }
+
+  function schermataInterrompi(s) {
+    schermataAdulto({ titolo: 'Interrompere ' + s.numero + ' ' + s.titolo + '?', rosso: true, okTesto: 'Interrompi',
+      testo: 'L\'argomento resta nel registro come "interrotto". Dopo il PIN sceglierai cosa fare.',
+      annulla: mostraSospesi,
+      azione: function (pin) { return chiama({ task: 'interrompi_argomento', id: s.id, pin: pin }); },
+      fatto: function (j, pin) {
+        if (stato.aperto && stato.aperto.id === s.id) stato.aperto = null;
+        stato.sospesi = (stato.sospesi || []).filter(function (x) { return x.id !== s.id; });
+        archivio = null;
+        schermataScelta(s, pin);
+      } });
+  }
+
+  // prossimo numero di una materia: intero (argomento nuovo) o con il decimale (stesso argomento rifatto)
+  function prossimo(materia, rifaiMaj) {
+    var lista = (stato.numeri && stato.numeri[materia]) || [], max = 0, min = 0;
+    lista.forEach(function (n) {
+      var q = String(n).split('.'), mj = parseInt(q[0], 10) || 0, mn = parseInt(q[1], 10) || 0;
+      if (rifaiMaj) { if (mj === rifaiMaj) min = Math.max(min, mn); } else max = Math.max(max, mj);
+    });
+    return rifaiMaj ? rifaiMaj + '.' + (min + 1) : String(max + 1);
+  }
+
+  function vaiANuovo(materia, rifai) {
+    bozza = nuovaBozza(); bozza.materia = materia; bozza.rifai = rifai || null;
+    mostraNuovo();
+  }
+
+  function schermataScelta(s, pin) {
+    var maj = parseInt(String(s.numero).split('.')[0], 10) || 0;
+    var msg = h('p', { class: 'err hidden' });
+    function opzione(cl, titolo, sotto, fn) {
+      return h('button', { class: 'op ' + cl, onclick: fn }, h('b', {}, titolo), h('span', {}, sotto));
+    }
+    var rifai = opzione('', 'Rifai lo stesso argomento', ['«' + s.titolo + '» · sarà il ', h('b', {}, prossimo(s.materia, maj)), ' · ' + NOME + ' carica di nuovo il materiale'], function () {
+      chiama({ task: 'rifai_avvia', id: s.id, pin: pin }).then(function (j) {
+        if (j && j.ok) { vaiANuovo(s.materia, { materia: s.materia, numero: j.numeroProssimo, titolo: j.titolo }); return; }
+        mostraMsg(msg, testoErrorePin(j || {}));
+      }).catch(function (e) {
+        if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
+        mostraMsg(msg, 'Non riesco a collegarmi. Riprova.');
+      });
+    });
+    var altro = opzione('', 'Inizia un altro argomento', [s.materia + ' · sarà il ', h('b', {}, prossimo(s.materia, 0))], function () { vaiANuovo(s.materia, null); });
+    var dopo = opzione('n', 'Solo interrompi, decido dopo', 'La materia torna libera. ' + NOME + ' potrà iniziare un argomento nuovo (il ' + prossimo(s.materia, 0) + ').', function () {
+      caricaStato().then(mostraHome).catch(function () { mostraHome(); });
+    });
+    mostra(h('div', {},
+      h('div', { class: 'gm' }, puntoMat(s.materia), s.materia),
+      h('h1', {}, h('span', { class: 'rs' }, s.numero + ' ' + s.titolo), ' è stato interrotto'),
+      h('p', {}, 'Cosa vuoi fare adesso?'), rifai, altro, dopo, msg), { titolo: 'Interrotto', mat: s.materia });
+  }
+
+  function schermataRifai(v) {
+    schermataAdulto({ titolo: 'Rifare ' + v.numero + ' ' + v.titolo + '?', rosso: false, okTesto: 'Continua',
+      testo: 'Verrà creata una nuova versione, la ' + prossimo(v.materia, parseInt(String(v.numero).split('.')[0], 10) || 0) + '. Dovrai caricare di nuovo il materiale. La versione precedente resta in Archivio.',
+      annulla: mostraArchivio,
+      azione: function (pin) { return chiama({ task: 'rifai_avvia', id: v.id, pin: pin }); },
+      fatto: function (j) { vaiANuovo(v.materia, { materia: v.materia, numero: j.numeroProssimo, titolo: j.titolo }); } });
+  }
+
+  var archivio = null;      // elenco di tutti gli argomenti (conclusi, da finire, interrotti)
   var archApri = {};        // argomenti conclusi già caricati (riassunto, mappa, slide)
-  var filtroMat = null;
 
   function mostraArchivio() {
-    var zona = h('div', {}, h('p', { class: 'small' }, 'Carico i tuoi argomenti…'));
-    mostra(h('div', {}, menuHome('arch'), zona), opzHome());
+    var zona = h('p', { class: 'small' }, 'Carico i tuoi argomenti…');
+    mostra(h('div', {}, h('h1', {}, 'Archivio'), zona), { titolo: 'Archivio', indietro: mostraHome });
+    schermata = 'arch';
     chiama({ task: 'archivio' }).then(function (j) {
       if (!j || !j.ok) throw j;
       archivio = j.voci; disegnaArchivio(zona);
     }).catch(function (e) {
       if (e && e.codice === 'auth') { gestisciErrore(e, false); return; }
-      svuota(zona);
-      zona.appendChild(h('p', { class: 'err' }, 'Non riesco a caricare i tuoi argomenti.'));
-      zona.appendChild(h('button', { class: 'btn', onclick: mostraArchivio }, 'Riprova'));
+      svuota(zona.parentNode); zona.parentNode.appendChild(h('h1', {}, 'Archivio'));
+      zona.parentNode.appendChild(h('p', { class: 'err' }, 'Non riesco a caricare i tuoi argomenti.'));
+      zona.parentNode.appendChild(h('button', { class: 'btn', onclick: mostraArchivio }, 'Riprova'));
     });
   }
 
+  function rigaArchivio(v) {
+    var tag = { concluso: ['Concluso', 'c'], sospeso: ['Da finire', ''], interrotto: ['Interrotto', 'i'] }[v.stato] || ['', ''];
+    var corpo = [h('span', { class: 'nn' }, v.numero), h('span', { class: 'tt' }, v.titolo), h('span', { class: 'tg2 ' + tag[1] }, tag[0])];
+    var riga = h('div', { class: 'rg' + (v.stato === 'concluso' ? '' : ' no') });
+    if (v.stato === 'interrotto') riga.appendChild(h('div', { class: 'rb fisso' }, corpo));
+    else riga.appendChild(h('button', { class: 'rb', onclick: function () {
+      if (v.stato === 'concluso') mostraArchivioVoce(v); else apriSospeso(v.id);
+    } }, corpo));
+    if (v.stato === 'concluso') riga.appendChild(lockLink('Rifai', function () { schermataRifai(v); }));
+    return riga;
+  }
+
   function disegnaArchivio(zona) {
-    svuota(zona);
+    var box = h('div', {});
     if (!archivio.length) {
-      zona.appendChild(h('div', { class: 'card center' }, h('p', {}, 'Qui compariranno gli argomenti che concludi: riassunto, mappa e slide.')));
-      return;
+      box.appendChild(h('div', { class: 'card center' }, h('p', {}, 'Qui compariranno i tuoi argomenti: riassunto, mappa e slide.')));
     }
-    var presenti = [];
-    archivio.forEach(function (v) { if (presenti.indexOf(v.materia) < 0) presenti.push(v.materia); });
-    if (filtroMat && presenti.indexOf(filtroMat) < 0) filtroMat = null;
-    if (presenti.length > 1) {
-      var f = h('div', { class: 'filtri' });
-      [null].concat(presenti).forEach(function (m) {
-        f.appendChild(h('button', { class: filtroMat === m ? 'on' : '', onclick: function () { filtroMat = m; disegnaArchivio(zona); } },
-          m ? puntoMat(m) : null, m || 'Tutte'));
-      });
-      zona.appendChild(f);
-    }
-    archivio.filter(function (v) { return !filtroMat || v.materia === filtroMat; }).forEach(function (v) {
-      zona.appendChild(h('button', { class: 'voce', onclick: function () { mostraArchivioVoce(v); } }, puntoMat(v.materia),
-        h('span', { class: 'vt' }, h('b', {}, v.materia + ' · Mappa ' + pad(v.numero)), h('span', {}, v.titolo))));
+    perMateria(archivio).forEach(function (g) {
+      box.appendChild(h('div', { class: 'gm' }, puntoMat(g.materia), g.materia));
+      g.voci.forEach(function (v) { box.appendChild(rigaArchivio(v)); });
     });
+    zona.replaceWith(box);
   }
 
   function mostraArchivioVoce(v) {
@@ -828,6 +1045,8 @@
   function avviaGenerazione(msg) {
     mostraMsg(msg, '');
     if (!bozza.materia) { mostraMsg(msg, 'Scegli prima la materia.'); return; }
+    var occ = sospesoDi(bozza.materia);
+    if (occ) { mostraBlocco(occ); return; }
     var testo = bozza.testo.trim();
     if (!testo && !bozza.allegati.length) { mostraMsg(msg, 'Scrivi, detta o carica qualcosa da studiare.'); return; }
     gen = { materia: bozza.materia, testo: testo, allegati: bozza.allegati.slice(), indice: null, sezioni: [], errori: 0 };
@@ -908,7 +1127,11 @@
   }
 
   function erroreGen(j) {
-    if (j && j.error === 'argomento_aperto') { gen = null; PG = null; caricaStato().then(mostraHome); return; }
+    if (j && j.error === 'argomento_aperto') {
+      var mat = gen && gen.materia; gen = null; PG = null;
+      caricaStato().then(function () { var s = mat && sospesoDi(mat); if (s) mostraBlocco(s); else mostraHome(); }).catch(function () { mostraHome(); });
+      return;
+    }
     if (!PG || !document.body.contains(PG.fill)) schermataGenera();
     PG.fermo = true; PG.bar.classList.add('fermo');
     PG.sub.textContent = '';
@@ -984,7 +1207,10 @@
         introduzione: gen.indice.introduzione, come_studiare: gen.indice.come_studiare,
         sezioni: gen.sezioni }).then(function (j) {
         if (!j.ok) throw j;
-        stato.aperto = j.argomento; gen = null; bozza = nuovaBozza();
+        var n = j.argomento;
+        stato.aperto = n; gen = null; bozza = nuovaBozza();
+        stato.sospesi = (stato.sospesi || []).concat([{ id: n.id, materia: n.materia, numero: n.numero, titolo: n.titolo, stato: n.stato, pausaFine: 0, mappaPronta: false }]);
+        stato.numeri = stato.numeri || {}; (stato.numeri[n.materia] = stato.numeri[n.materia] || []).push(n.numero);
         completaGen(mostraRiassunto);
       });
     }
@@ -1051,7 +1277,7 @@
     var pausa = h('button', { class: 'btn', onclick: function () {
       if (!window.confirm('Hai letto tutto? Parte la pausa di studio di ' + stato.timerMin + ' minuti.')) return;
       pausa.disabled = true;
-      chiama({ task: 'timer_avvia' }).then(function (j) {
+      chiama({ task: 'timer_avvia', id: a.id }).then(function (j) {
         if (j.ok) { a.stato = 'pausa'; a.pausaFine = j.pausaFine; a.adesso = j.adesso; mostraPausa(); return; }
         pausa.disabled = false;
       }).catch(function (e) { pausa.disabled = false; if (e && e.codice === 'auth') gestisciErrore(e, false); });
@@ -1126,7 +1352,7 @@
     btn.disabled = true; btn.textContent = 'Preparo le card…';
     msg.textContent = 'Le sto scrivendo dal tuo riassunto: ci vuole un po\'.';
     msg.className = '';
-    chiama({ task: 'card_genera' }).then(function (j) {
+    chiama({ task: 'card_genera', id: stato.aperto.id }).then(function (j) {
       if (j.ok) { stato.aperto = j.argomento; mostraCard(); return; }
       if (j.error === 'pausa_non_finita') { stato.aperto.pausaFine = j.pausaFine; stato.aperto.adesso = j.adesso; mostraPausa(); return; }
       btn.disabled = false; btn.textContent = 'Inizia le card';
@@ -1153,7 +1379,7 @@
     var zonaEsito = h('div', {});
     var btnInd = h('button', { class: 'btn sec', onclick: function () {
       btnInd.disabled = true;
-      chiama({ task: 'card_indizio' }).then(function (j) {
+      chiama({ task: 'card_indizio', id: a.id }).then(function (j) {
         if (j.ok) { indizio.textContent = ''; indizio.appendChild(h('b', {}, 'Suggerimento: ')); indizio.appendChild(document.createTextNode(j.indizio)); indizio.classList.remove('hidden'); }
         else btnInd.disabled = false;
       }).catch(function (e) { btnInd.disabled = false; if (e && e.codice === 'auth') gestisciErrore(e, false); });
@@ -1161,7 +1387,7 @@
     var ctrl = h('button', { class: 'btn', onclick: function () {
       if (!txt.value.trim()) { mostraMsg(msg, 'Scrivi prima la tua risposta.'); return; }
       mostraMsg(msg, ''); ctrl.disabled = true; btnInd.disabled = true; ctrl.textContent = 'Controllo…';
-      chiama({ task: 'card_rispondi', risposta: txt.value }).then(function (j) {
+      chiama({ task: 'card_rispondi', id: a.id, risposta: txt.value }).then(function (j) {
         if (!j.ok) {
           ctrl.disabled = false; btnInd.disabled = false; ctrl.textContent = 'Controlla';
           if (j.error === 'stato_non_valido') { caricaStato().then(mostraHome); return; }
@@ -1423,7 +1649,7 @@
       var msg = h('p', { class: 'err hidden' });
       var crea = h('button', { class: 'btn', onclick: function () {
         crea.disabled = true; crea.textContent = 'Preparo mappa e slide…'; mostraMsg(msg, '');
-        chiama({ task: 'sblocco_genera' }).then(function (j) {
+        chiama({ task: 'sblocco_genera', id: a.id }).then(function (j) {
           if (j.ok) { stato.aperto = j.argomento; mostraSbloccato(); return; }
           crea.disabled = false; crea.textContent = 'Crea mappa e slide';
           mostraMsg(msg, j.messaggio || 'Non sono riuscito a prepararle. Riprova.');
@@ -1453,6 +1679,8 @@
     if (j.error === 'bloccato') return 'Troppi tentativi. Riprova tra ' + j.minuti + ' minuti.';
     if (j.error === 'pin_non_impostato') return 'Il PIN non è ancora impostato nel proxy.';
     if (j.error === 'valore_non_valido') return 'Valore non valido.';
+    if (j.error === 'materia_occupata') return 'Questa materia ha già un argomento da finire.';
+    if (j.error === 'non_trovato') return 'Non trovo questo argomento.';
     return 'Operazione non riuscita.';
   }
 
@@ -1506,16 +1734,26 @@
     corpo.appendChild(h('div', { class: 'card' }, h('b', {}, 'Tempo di pausa prima delle card'),
       h('div', { style: 'display:flex;gap:10px;align-items:center;margin-top:10px' }, minuti, 'minuti', salva)));
 
-    if (stato.aperto) {
-      corpo.appendChild(h('div', { class: 'card' }, h('b', {}, 'Argomento in corso'),
-        h('p', {}, stato.aperto.materia + ' ' + pad(stato.aperto.numero) + ' – ' + stato.aperto.titolo),
-        h('button', { class: 'btn no', onclick: function () {
-          if (!window.confirm('Annullare questo argomento? Il ragazzo potrà iniziarne un altro.')) return;
-          chiama({ task: 'annulla_argomento', pin: pinCorrente }).then(function (j) {
-            if (j.ok) { stato.aperto = null; chiudiAdulto(); mostraHome(); return; }
-            msg.className = 'err'; msg.textContent = testoErrorePin(j);
-          }).catch(function () { msg.className = 'err'; msg.textContent = 'Non riesco a collegarmi.'; });
-        } }, 'Annulla argomento')));
+    var sosp = stato.sospesi || [];
+    if (sosp.length) {
+      var cs = h('div', { class: 'card' }, h('b', {}, 'Argomenti da finire'));
+      sosp.forEach(function (x) {
+        cs.appendChild(h('div', { style: 'display:flex;gap:10px;align-items:center;margin-top:10px' },
+          h('span', { style: 'flex:1;font-size:14px' }, x.materia + ' ' + x.numero + ' – ' + x.titolo),
+          h('button', { class: 'btn no g', onclick: function () {
+            var pin = pinCorrente;
+            if (!window.confirm('Interrompere questo argomento? Resta nel registro come "interrotto".')) return;
+            chiama({ task: 'interrompi_argomento', id: x.id, pin: pin }).then(function (j) {
+              if (j.ok) {
+                if (stato.aperto && stato.aperto.id === x.id) stato.aperto = null;
+                stato.sospesi = (stato.sospesi || []).filter(function (y) { return y.id !== x.id; });
+                archivio = null; chiudiAdulto(); schermataScelta(x, pin); return;
+              }
+              msg.className = 'err'; msg.textContent = testoErrorePin(j);
+            }).catch(function () { msg.className = 'err'; msg.textContent = 'Non riesco a collegarmi.'; });
+          } }, 'Interrompi')));
+      });
+      corpo.appendChild(cs);
     }
     corpo.appendChild(msg);
   }
